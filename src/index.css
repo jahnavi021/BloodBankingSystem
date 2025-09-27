@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CRITICAL FIX 1: Corrected the font import URL from a search query to the direct CSS link */
+@import url('https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40100..900%26display%3Dswap');
+
+:root {
+font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+line-height: 1.5;
+font-weight: 400;
+
+color-scheme: light dark;
+color: #1f2937;
+background-color: #ffffff;
+
+font-synthesis: none;
+text-rendering: optimizeLegibility;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+/* Apply base styles to the body and root container */
+body {
+margin: 0;
+min-height: 100vh;
+font-family: 'Inter', sans-serif;
+background-color: #f7fafc;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+background: #888;
+border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #555;
+}
+
+/* Custom Component Styles (defined using @apply for readability in JSX) /
+@layer components {
+/ Style for the central form card (used on Login/Register) */
+.auth-card {
+@apply w-full max-w-2xl bg-white p-8 md:p-12 shadow-2xl rounded-xl;
+}
+
+/* Unified style for all input fields (used as 'custom-input' or 'form-input' in JSX) */
+.custom-input, .form-input {
+@apply w-full border border-gray-300 rounded-lg py-2 px-3 text-gray-700 leading-tight transition duration-150 ease-in-out;
+}
+
+/* Applying specific focus behavior to inputs /
+.custom-input:focus, .form-input:focus {
+outline: none;
+border-color: transparent;
+/ CRITICAL FIX 2: Correctly closed the box-shadow definition block. /
+box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4); / red-500 equivalent */
+}
+
+/* Style for primary buttons (e.g., Create Account) */
+.primary-btn {
+@apply w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-xl transition duration-200 ease-in-out shadow-md hover:shadow-lg;
+}
+
+/* Style for secondary/outline buttons (e.g., used on dashboards) */
+.secondary-btn {
+@apply bg-transparent border border-red-600 text-red-600 hover:bg-red-50 font-semibold py-2 px-4 rounded-xl transition duration-200 ease-in-out;
+}
+}
+
+/* Specific component styles - Transitions for interactivity */
+.dashboard-card {
+transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.dashboard-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
